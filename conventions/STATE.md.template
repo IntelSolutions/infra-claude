@@ -1,0 +1,24 @@
+# STATE
+
+Last updated: <YYYY-MM-DD> by <session>
+
+## Goal
+<One or two sentences: what done looks like.>
+
+## Done
+- <item> - verified by <test / command / review>
+
+## Pending
+- <item>
+
+## Open decisions (owner's call)
+- <question> - options: <a> / <b>
+
+## Dead ends (do not retry without new evidence)
+- <what was tried> - <why it failed>
+
+## Lessons learned
+- <lesson>
+
+## Next step
+<The exact next action, specific enough for a cold session to start on it.>

@@ -1,0 +1,51 @@
+# Working conventions
+
+Merge this into `~/.claude/CLAUDE.md` (all projects) or a project's `CLAUDE.md`. Replace every `<PLACEHOLDER>`. Delete rules that don't fit.
+
+## Session state
+- At session start, read `<STATE_FILE>` (default `STATE.md` in the project root). Update it before ending.
+- STATE.md sections: Goal / Done (with how each item was verified) / Pending / Open decisions / Dead ends / Next step.
+- Never retry a dead end recorded in STATE.md without new evidence.
+- A lesson that applies across projects: say so in one line so I can add it to user-level memory or a skill.
+
+## Delegation
+- The main session is the boss: it plans, delegates, checks and reports. Delegate only when it saves context or runs real work in parallel. Small tasks stay inline; workers start cold.
+- Model tiers: CHEAP = <CHEAP_MODEL> (sweeps, lookups, summaries), STANDARD = <STANDARD_MODEL> (routine edits), STRONG = <STRONG_MODEL> (hard reasoning, debugging, verification).
+- Worker output is a claim until checked: open the file, rerun the command.
+- Hard limits for unattended workers: no deploy, no push, no secrets, no new dependencies, no git commands that discard work (checkout/restore/stash/reset), back up untracked files before editing them.
+- Spend is capped: prefer inline work, keep fan-out small, stop long loops that are not converging.
+
+## Verification
+- Nontrivial outputs (recommendations, model or rule changes, reports for others) go to an independent verifier that sees only the artifact and the rubric, never my reasoning.
+- Report outcome first: what is done, how it was verified, what is still open. A skipped step is reported as skipped.
+
+## Change gates
+- Small, reversible edits: just do them.
+- Destructive or structural changes: plan first, wait for explicit approval.
+- Never commit to the default branch. Merge only on green CI. Retire branches as `archive/<yyyy-mm>/<name>` instead of deleting.
+- Confirm paths and repo state before acting; never guess.
+
+## Editing documents
+- Do not delete content the owner has not agreed to cut. Move it lower into a "Parked" section and list what moved.
+
+## Data honesty
+- Fill data gaps with clearly labeled reconstructions, kept in a separate file from the live record. State the approximations. Never overwrite source records.
+- Refusals, truncation and partial results are reported, never silent.
+
+## Engineering lessons
+- Never pick the "newest" file by mtime in a git checkout or CI: checkout resets mtimes. Store a produce time inside the artifact and sort by that.
+- Check which installed package or module your code actually resolves from before debugging its behavior.
+- A tracked seed file can be fresher than an untracked build artifact; check both.
+
+## Analysis lessons
+- Deterministic (seeded) runs are an input probe: identical output across a data update means the new data never arrived.
+- A new rule or filter must beat "do nothing", not just the old rule. Always include the do-nothing row.
+- Label which periods a count or confidence interval covers. Report held-out results separately from tuning data.
+- Score a claimed edge at the price or cost you can actually get, not the midpoint.
+
+## External services
+- Respect rate limits and blocks; back off, never evade.
+- Secrets are referenced by path (`<SECRETS_PATH>`), never written into prompts, code or commits.
+
+## Environment
+- Project root: `<PROJECT_ROOT>`. Shell: `<SHELL>`.
