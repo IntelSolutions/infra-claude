@@ -6,7 +6,7 @@ A portable, markdown-only kit for Claude Code: skills, subagents, slash commands
 
 | Folder | What | Install to |
 |---|---|---|
-| `skills/` | 19 skills (see below) | `~/.claude/skills/` |
+| `skills/` | 23 skills (see below) | `~/.claude/skills/` |
 | `agents/` | independent-verifier, cold-reviewer, research-worker | `~/.claude/agents/` |
 | `commands/` | `/handoff`, `/resume` (STATE.md workflow) | `~/.claude/commands/` |
 | `conventions/` | CLAUDE.md, STATE.md and delegation-brief templates | merge by hand |
@@ -14,7 +14,7 @@ A portable, markdown-only kit for Claude Code: skills, subagents, slash commands
 
 ## Skills
 
-- **Working method:** orchestrate (manual: `/orchestrate <task>`), workflow-conduct, adversarial-validation, recurring-review, prompt-builder
+- **Working method:** fable-method, fable-loop, fable-judge, fable-domain, orchestrate (manual: `/orchestrate <task>`), workflow-conduct, adversarial-validation, recurring-review, prompt-builder
 - **Research and strategy:** research-synthesis, strategic-intelligence, fresh-comparison, quote-analyzer, idea-pipeline, customer-discovery-validation, early-traction-execution
 - **Writing:** humanizer, simple-english
 - **Output design:** non-slop-html, deck-design-rules, website-ship-check
